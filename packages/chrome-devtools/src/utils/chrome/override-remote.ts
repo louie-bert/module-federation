@@ -20,7 +20,8 @@ const chromeOverrideRemotesPlugin: () => ModuleFederationRuntimePlugin =
             return args;
           }
           const parsedOverrideRemote = JSON.parse(overrideRemote);
-          const overrideEntryOrVersion = parsedOverrideRemote[remote.name];
+          const overrideEntryOrVersion = (parsedOverrideRemote?.overrides ??
+            parsedOverrideRemote)[remote.name];
           if (overrideEntryOrVersion) {
             if (overrideEntryOrVersion.startsWith('http')) {
               // @ts-expect-error
